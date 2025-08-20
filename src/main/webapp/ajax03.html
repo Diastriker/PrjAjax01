@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+
+<script>
+  window.onload = function() {
+	  const btnGetDataEl = document.getElementById('btnGetData')
+	  const div1El       = document.getElementById('div1')
+	  btnGetDataEl.addEventListener('click', function() {
+		  const xhr = new XMLHttpRequest();
+		  xhr.onreadystatechange = function() {
+			  if( xhr.readyState == 4 ) {
+				  if( xhr.status == 200 ) {
+					  console.dir(xhr);
+					  /*
+					  // text 로 받으면 아래 방법으로 하기
+					  // 1. 번 방법 responseText : string -> xmlDoc
+					  let data    = xhr.responseText; // string
+					  // console.log(typeof data, data)
+					  // string -> XMLDocument 로 변환
+					  let parser  = new DOMParser(); 긴 문자열을 잘라준다
+					  let xmlDoc  = parser.parseFromString(data, "text/xml"); 객체로 전환
+					  //  console.log(typeof xmlDoc, xmlDoc);
+					  */
+					  // xml 갹체로 박으면 아래 방법으로 하기
+					  // 2번째 방법
+					  let xmlDoc = xhr.responseXML;
+					  console.dir(xmlDoc);					
+					
+					/* 출력
+					  let nameList = xmlDoc.getElementsByTagName('name');
+					  console.dir(nameList);
+					  alert(nameList[0].innerHTML);
+					 */
+					  // element 배열 - tag 배열 은 forEach 문제발생
+					  // Array.from(names).forEach
+					  let names     = xmlDoc.getElementsByTagName('name'); 
+					  let languages = xmlDoc.getElementsByTagName('language');
+					  let msg       = '';
+					  // tag 배열에 forEach 를 사용할려면
+					  //  Array.from(tag 배열).forEach // tag 배열을 객체로 전환
+					  Array.from(names).forEach( function(name, index) {
+						  msg += '<div>';
+						  msg += '<h2>' + names[index].innerHTML      + '</h2>'
+						  msg += '<p>'  + languages[index].innerHTML  + '</p>'
+						  msg += '</div>';
+					  } )
+					  div1El.innerHTML = msg;
+				  }
+			  }
+		  }  // onreadystatechange end
+		  xhr.open('GET', 'data/friends.xml', true);
+		  xhr.send();
+	  });
+	  
+  }
+
+</script>
+
+</head>
+<body>
+  <h2>Ajax 비동기호출: XML 가져오기</h2>
+  <p>Asynchronous Javascript And XML </p>
+  <p>페이지 전체를 변경하지 않고 data 가져오기</p>
+  <button id="btnGetData">Get Data</button>
+  <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+
+

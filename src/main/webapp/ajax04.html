@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+
+<script>
+  window.onload = function() {
+	  const btnGetEl = document.getElementById('btnGetData'); 
+	  const div1El   = document.getElementById('div1');
+	  
+	  btnGetEl.onclick = function() {
+		  const  xhr  = new XMLHttpRequest();
+		  xhr.onreadystatechange = function() {
+			  if( xhr.readyState == 4  ) {
+				  if( xhr.status == 200 ) {
+					//  console.dir(typeof xhr.responseText) // string
+					//  console.dir(xhr.responseText); 
+					//  const friends = xhr.responseText;
+					  const friends = JSON.parse(xhr.responseText); // text문자열을 json객체로 바꿈
+					  console.dir(typeof friends);
+					  console.dir(friends);
+					  /*
+					  let msg = '';
+					  friends.forEach( function( friend ) {
+						  msg += `<div>`
+						  msg += `<h2>${ friend.name      }</h2>`
+						  msg += `<h2>${ friend.language  }</h2>`
+						  msg += `</div>`
+					  })
+					  */
+					  let  msg   = `<ul>`; 
+					  msg       += `<li>${friends.name}</li>`; 
+					  msg       += `<li>${friends.language}</li>`;					   
+					  msg       += `</ul>`; 
+					  
+					  
+					  div1El.innerHTML = msg;
+				  }
+			  }
+		  }
+		 // xhr.open('GET', 'data/friends.json', true);
+		  let name =  document.querySelector('#name').value;
+		  let url  = 'http://localhost:8080/PrjAjax01/friends?name=' + name;		 
+	//	  let url  = 'data/friends.json';		 
+		  xhr.open('GET', url, true);
+		  xhr.send();
+	  }
+  }
+</script>
+
+</head>
+<body>
+  <h2>Ajax 비동기호출: JSON 가져오기</h2>
+  <p>Asynchronous Javascript And XML </p>
+  <p>페이지 전체를 변경하지 않고 data 가져오기</p>
+  이름<input type="text" id="name" value="김연아" /> 
+  <button id="btnGetData">Get Data</button>
+  <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+

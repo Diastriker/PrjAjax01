@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+
+<script>
+  window.onload = function () {
+	const btnGetDataEl = document.querySelector('#btnGetData');
+	const div1El       = document.querySelector('#div1');
+	btnGetDataEl.onclick = function() {
+	  
+	  // 1. xhr 객체를 준비한다
+	  const  xhr  = new  XMLHttpRequest();
+	  
+	  // 통신의 상태를 감시
+	  // 0: new  XMLHttpRequest();
+	  // 1: open
+	  // 2: send;
+	  // 3: 첫번째 data가 도착하기 시작했어요
+	  // 4: 모든 data 가 도착했다		  
+	  xhr.onreadystatechange = function() {
+		  //alert(xhr.readyState);
+		  if( xhr.readyState == 4 ) {
+			  if( xhr.status == 200  ) { // 200:ok // 400:데이터 못갖고옴
+				  let result = xhr.responseText;
+			  	  div1El.innerHTML = result;
+			  }
+		  }
+	  }
+	  
+	  // 2. data 요청을 준비한다 - 비동기 호출
+//	  let  loc = 'https://jsonplaceholder.typicode.com/todos/1';
+	  let loc = 'data/data.html';
+	  xhr.open('GET', loc, true);
+	  
+	  // 3. 호출
+	  xhr.send(); 
+	}  // btnGetData end  
+  }
+
+</script>
+
+</head>
+<body>
+  <h2>Ajax 비동기호출</h2>
+  <p>Asynchronous Javascript And XML </p>
+  <p>페이지 전체를 변경하지 않고 data 가져오기</p>
+  <button id="btnGetData">Get Data</button>
+  <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+

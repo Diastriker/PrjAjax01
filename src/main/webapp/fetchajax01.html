@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+<script>
+  window.onload = function() {
+	  const btn1El = document.getElementById('btn1');
+	  const div1   = document.getElementById('div1');
+	  const numEl   = document.getElementById('num');
+	  btn1El.onclick = function() {
+		  // 1.기본형식
+		  /*
+		  let url = 'data/friends.json';
+		  fetch(url)
+		   .then((response) => console.log('response:', response))
+		   .catch((error) => console.log('error:', error));
+		  */
+		  
+		  // 2.get 호출
+		  /*
+		  let num = numEl.value;
+		  let url = 'https://jsonplaceholder.typicode.com/posts/' + num;
+		  fetch(url) // 갖고온 데이터
+		    .then( (response) => response.json() ) // 갖고온 data 를 json으로 변환
+		    .then( (data) => { // function(response) {return response.json();} return값을 data에 담는다
+		    	console.log(data);
+		    	// div1.innerHTML = JSON.stringify(data);
+		    	let html = 
+		    			`<h2>${data.title}</h2>
+		    			<p>${data.body}</p>`
+		    	
+		    	div1.innerHTML = html;
+		  } )
+		  */
+		  
+		  // 3.get 2 호출
+		  /*
+		  let url = 'friends?name=강호동';
+		  fetch(url)
+		    .then( (response) => response.json() )
+		    .then( (data) => {
+		    	console.log(data);
+		    	div1.innerHTML = JSON.stringify(data);
+		    });
+		  */
+		  
+		  
+		  //4. POST 방식 호출 insert 방식으로 해야함
+ 	  	//  먼저 insert 하고 다시 데이터를 갖고오는 형태
+		  
+		  const params = {
+			  title : "Test",
+			  cont  : "I am Testing",
+			  userID : 1
+		  };  // 회원가입 	  //<form> input 요소	   
+		  let url = 'https://jsonplaceholder.typicode.com/posts';
+		  fetch(url, {
+			  method   : 'POST',
+			  headers  : {
+				  "content-type" : "application/json"
+			  },
+			  body : JSON.stringify( params )  // jquery 의 data			  
+		  })
+		   .then( (response) => response.json() )
+		   .then( (data) => {
+			   console.log(data);
+			   div1.innerHTML = JSON.stringify(data);
+		   })
+		   
+	  } // onclick end
+	  
+	  
+	  numEl.onchange = function(e) {
+		 // alert(this.value);
+		  let num = this.value;
+		  let url = 'https://jsonplaceholder.typicode.com/posts/' + num;
+		  fetch(url)
+		  .then( (resp) => resp.json() )
+		  .then( (data) => {// function(response) {return response.json();} return값을 data에 담는다
+		    	console.log(data);
+		    	// div1.innerHTML = JSON.stringify(data);
+		    	let html = 
+		    			`<h2>${data.title}</h2>
+		    			<p>${data.body}</p>
+		    			<p>${data.id}</p>`	    	
+		    	div1.innerHTML = html;		  
+		  } )
+		  .catch((error) => console.log('error:', error));
+	  }
+  }
+</script>
+</head>
+<body>
+   <input type="number" id="num" value="1"/>
+   <button id="btn1">Get Data</button>
+   <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+

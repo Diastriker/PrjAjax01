@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+   /*
+   $(document).ready(function() {
+	   
+   })
+   */
+   $( function() {
+	   $('#btn1').on('click', function() {
+		   
+		   // jquery 의 기본 ajax 문법
+		   /*
+		   $.ajax ({
+			   url      : 'data/data.html',
+			  // data   :  {name : '강호동'},   // params, ?name=
+			   method   : 'GET',
+			   success  : function(data) {  // data:responseText status:200,4
+				   alert(data)  
+			       $('#div1').html(data);
+			   },
+			   error    : function(xhr) {
+				   alert( xhr.status + ':' + xhr.textStatus );
+				   console.dir(xhr)
+			   }
+		   });
+		   */
+		   /*
+		   $.get('data/data.html', {name:'김연아'}, function(data) {
+			   $('#div1').html(data);
+		   })
+		   */
+		   $.get('http://localhost:8080/PrjAjax01/friends', {name:'김연아'}, function(data) {
+//			  alert(data)
+			  let html = JSON.stringify(data)
+			   $('#div1').html(html);
+		   })
+		   
+	   } );
+	   //--------------------------------
+	   $('#btn2').on('click', function() {
+		/*    $.get('friends', {name:$('#name').val()}, function(data) {
+			   console.dir(data);
+			   $('#div1').html(data.language);
+		   }) */
+		   $.get('friends?name=' + $('#name').val(), function(data) {
+			   console.dir(data);
+			   $('#div1').html(data.language);
+		   })
+	   })
+   })
+</script>
+</head>
+<body>
+  <button id="btn1">Get HTML Data</button><br>
+  <input type="text" id="name" />
+  <button id="btn2">Get JSON Data</button>
+  <div id="div1"></div>
+</body>
+</html>
+
+
+

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+<script>
+   function display(data) {
+	   let    html = `<ul>
+ 		  <li>${data.id}</li>
+ 		  <li>${data.name}</li>
+ 		  <li>${data.year}</li>
+ 		  <li>${data.color}</li>
+ 		  <li>${data.pantone_value}</li>
+ 		</ul>`
+ 	   return html;	
+   }
+   
+   function getData(num, div1El) {
+	   // data를 가져온다 curNum -> id
+	   let url = 'https://reqres.in/api/products/' + num;
+	   fetch(url)
+	     .then( (response) => response.json() )
+	     .then( (obj) => {
+	    	  const  data      = obj.data;
+	    	  let html         = display(data);
+	    	  div1El.innerHTML = html;
+	    	  div1El.style.color = data.color;	
+	     } )
+   }
+
+   window.onload = function() {
+	   const  numEl  = document.getElementById('num');
+	   const  div1El = document.getElementById('div1');
+	   const  btnEls = document.querySelectorAll('[type=button]'); 
+	   let    minNum = parseInt(numEl.min); 
+	   let    maxNum = parseInt(numEl.max); 
+	   for(let i=0; i < btnEls.length; i++)  {
+		   btnEls[i].onclick = function() {
+			   let curNum = parseInt(numEl.value)
+			   switch( btnEls[i].id ) {
+			   case 'prevData':
+				   if( curNum > minNum )
+				   	  numEl.value = curNum - 1;				   
+				   break;
+			   case 'nextData':
+				   if( curNum < maxNum )
+				      numEl.value = curNum + 1;
+				   break;
+			   }
+			   getData( numEl.value, div1El );
+		   }
+	   }
+   }
+   /* 
+   let obj = {
+		"data": {
+			"id": 3,
+			"name": "true red",
+			"year": 2002,
+			"color": "#BF1932",
+			"pantone_value": "19-1664"
+		},
+		"support": {
+			"url": "https://reqres.in/#support-heading",
+			"text": "To keep ReqRes free, contributions towards server costs are appreciated!"
+		}
+	}
+   */
+</script>
+</head>
+<body>
+   <input type="button"  id="prevData" value="◀" />
+   <input type="number"  id="num" value="1" min="1" max="12" />
+   <input type="button"  id="nextData" value="▶" />
+   <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

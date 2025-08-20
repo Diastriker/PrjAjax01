@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+
+<script>
+  window.onload = function () {
+	  const btnGetDataEl = document.querySelector('#btnGetData');
+	  const div1El       = document.querySelector('#div1');
+	  
+	  btnGetDataEl.addEventListener('click', function() {
+		  // 1. xhr 객체를 준비한다
+		  // xhr : XMLHttpRequest 
+		  const xhr  =  new XMLHttpRequest();
+	      let   loc  =  'data/data.html';
+	 //     let   loc  =  'https://jsonplaceholder.typicode.com/todos/1';
+	      // 2. 요청(request)을 준비한다 : get 방식
+	      // false  : 동기방식 호출 - data가 도착할때 까지 기다린다
+	      // true   : 비동기 방식 호출 -
+	      //   호출이후 다른일을 하다가 data 가 도착하면 응답(data)를 처리한다
+	      xhr.open('GET', loc, false);
+	      
+	      //3. 호출한다
+	      xhr.send();
+	      
+	      //4. 도착한 데이터를 처리한다
+	      let result = xhr.responseText;
+//	      alert(result);
+	      div1El.innerHTML = result;
+	      
+	  });
+	  
+  }
+
+</script>
+
+</head>
+<body>
+  <h2>Ajax(Asynchronous JavaScript And XML)</h2>
+  <p>페이지 전체를 바꾸지 않고(partial page update) 서버의 data 를 가져온다</p>
+  <button  id="btnGetData">Get Data</button>
+  <div id="div1"></div>
+  <hr>  
+  <a href="https://jsonplaceholder.typicode.com/todos/1">이동</a>
+  <hr>
+  <form action="https://jsonplaceholder.typicode.com/todos/1" method="GET">
+  <input type="submit" value="전송" />
+  </form>
+  
+</body>
+</html>
+
+
+
+
+
+

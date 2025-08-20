@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery.min.js"></script>
+
+</head>
+<body>
+
+<script>
+  // json
+	let data =  {
+     "data": { // 객체
+        "id": 3,
+        "name": "true red",
+        "year": 2002,
+        "color": "#BF1932",
+        "pantone_value": "19-1664"
+     },
+     "support": {
+        "url": "https://reqres.in/#support-heading",
+        "text": "To keep ReqRes free, contributions towards server costs are appreciated!"
+     }
+  };  
+  
+  console.log(data);
+  console.log(data.name) // undefined
+  console.log(data.data.name) // true red
+  console.log(data.support.url) // https://reqres.in/#support-heading
+  
+  color = data.data.color;
+  document.body.innerHTML += '<h2>' + color + '</h2>' ; // #BF1932
+//  document.body.style.backgroundColor = color;
+  document.body.style.color = color;
+  
+  data.help = '여기를 보세요'
+  console.log(data);
+  console.log(data.help);
+  
+  alert('ok');
+  
+  location.href = data.support.url
+  
+</script>
+	
+</body>
+</html>

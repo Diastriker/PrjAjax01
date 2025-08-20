@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+  $(function() {
+	  $('#btn1').click(function() {
+		  //alert('click');
+		  $.ajax({
+			  url     : 'user',
+			  data    : { userid : $('#userid').val()  }, // ?userid=sky
+			  success : function(user) {
+				  console.dir(user);
+				  let html = `<ul>
+					  <li>${user.userid}</li>
+					  <li>${user.passwd}</li>
+					  <li>${user.username}</li>
+					  <li>${user.email}</li>
+					  <li>${user.joindate}</li>
+					  <li>${user.upoint}</li>
+					</ul>`
+				  $('#div1').html(html);
+				  
+			  },
+			  error   : function(xhr) {
+				  alert(xhr.status + '' + xhr.textStatus);
+			  } 
+		  });
+	  })
+  })
+</script>
+</head>
+<body>
+   <input type="text" id="userid" value="sky" />
+   <button id="btn1">찾기</button>
+   <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+
+

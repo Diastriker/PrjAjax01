@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<title>ajax05</title>
+<style>
+  ul, li { 
+    margin :0; padding:0;
+    list-style : none; 
+  }
+  ul { 
+     border :1px solid blue;
+     border-radius : 10px;      
+     margin : 20px; padding:20px;
+     width: 300px;
+     float:left;
+  }
+</style>
+<script>
+   // 생성자 함수
+   function  Member(memid, mempass, memname, email, rdate) {
+	   this.memid   = memid;
+	   this.mempass = mempass;
+	   this.memname = memname;
+	   this.email   = email;
+	   this.rdate   = rdate;	   
+   }
+   Member.prototype.toString = function() {
+	   let  tag  = `<ul>`;
+	   tag      += `<li>${this.memid}</li>`;
+	   tag      += `<li>${this.memname}</li>`;
+	   tag      += `<li>${this.mempass}</li>`;
+	   tag      += `<li>${this.email}</li>`;
+	   tag      += `<li>${this.rdate}</li>`;
+	   tag      += `</ul>`;
+	   return tag;
+   }
+   
+   function  output( members ) {
+	  let  memids    = members.getElementsByTagName('memid');
+	  let  mempasses = members.getElementsByTagName('mempass');
+	  let  memnames  = members.getElementsByTagName('memname');
+	  let  emails    = members.getElementsByTagName('email');
+	  let  rdates    = members.getElementsByTagName('rdate');
+	  
+	  let  html      = '';
+	  for (var i = 0; i < memids.length; i++) {
+		 const  member = new Member(
+				memids[i].innerHTML,   mempasses[i].innerHTML,
+		        memnames[i].innerHTML, emails[i].innerHTML, rdates[i].inerHTML);
+		 html += member.toString();       
+	  }
+	  return html;
+   }
+   
+   window.onload = function() {
+	   const getDataEl = document.getElementById('getData');
+	   const div1El    = document.getElementById('div1');
+	   getDataEl.onclick = function() {
+		   const  xhr = new XMLHttpRequest();
+		   xhr.onreadystatechange = function() {
+			   if( xhr.readyState = 4 ) {
+				   if( xhr.status == 200  ) {
+					  let members    = xhr.responseXML;
+					  console.dir(members);
+					  let html       = output(members);
+					  div1El.innerHTML = html;
+				   }
+			   }
+		   }
+		   let loc = 'data/members.xml';
+		   xhr.open('GET', loc, true);
+		   xhr.send();
+	   }
+   }
+
+</script>
+</head>
+<body>
+   <button id="getData">Get Member Data</button>
+   <div id="div1"></div>
+</body>
+</html>
